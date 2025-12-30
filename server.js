@@ -6,12 +6,20 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const supabase = createClient(
-  'https://crobedidsymqeprztlzi.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyb2JlZGlkc3ltcWVwcnp0bHppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY5NDY1NTUsImV4cCI6MjA4MjUyMjU1NX0.HkboDVrsHfRn6B05KTz_M-fL6IGEy_ljNC0sUmhCleg'
-);
+// ⚠️ NÃO COLOQUE AS CHAVES AQUI! ⚠️
+// PEGUE DO RENDER AUTOMATICAMENTE:
 
-const CLIENT_PASSWORD = "Px0t3@S3cr3t#2025";
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_ANON_KEY;
+const CLIENT_PASSWORD = process.env.CLIENT_PASSWORD;
+
+// Verifica se as variáveis existem
+if (!supabaseUrl || !supabaseKey || !CLIENT_PASSWORD) {
+  console.error('❌ ERRO: Configure as variáveis no Render!');
+  process.exit(1);
+}
+
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 app.post('/validate', async (req, res) => {
   if (req.headers['authorization'] !== CLIENT_PASSWORD) {
@@ -45,9 +53,10 @@ app.post('/validate', async (req, res) => {
     res.json({ success: true, message: 'Key válida!' });
     
   } catch (err) {
+    console.error('Erro:', err);
     res.json({ success: false, message: 'Erro no servidor' });
   }
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
+app.listen(PORT, () => console.log(`✅ Servidor rodando na porta ${PORT}`));
