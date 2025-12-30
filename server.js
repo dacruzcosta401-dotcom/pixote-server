@@ -7,15 +7,15 @@ app.use(cors());
 app.use(express.json());
 
 // ⚠️ NÃO COLOQUE AS CHAVES AQUI! ⚠️
-// PEGUE DO RENDER AUTOMATICAMENTE:
+// O RENDER JÁ TEM AS CHAVES CONFIGURADAS!
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_ANON_KEY;
 const CLIENT_PASSWORD = process.env.CLIENT_PASSWORD;
 
-// Verifica se as variáveis existem
+// Verifica se está configurado
 if (!supabaseUrl || !supabaseKey || !CLIENT_PASSWORD) {
-  console.error('❌ ERRO: Configure as variáveis no Render!');
+  console.error('❌ ERRO: Configure SUPABASE_URL, SUPABASE_ANON_KEY e CLIENT_PASSWORD no Render!');
   process.exit(1);
 }
 
